@@ -207,6 +207,7 @@ module Hanami
 
               def schema_migrations_sql_dump
                 return unless migrations_dir?
+                return if applied_migrations.empty?
 
                 sql = +"INSERT INTO schema_migrations (filename) VALUES\n"
                 sql << applied_migrations.map { |v| "('#{v}')" }.join(",\n")
